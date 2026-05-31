@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Project 3 : Calculator</title>
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: #0f172a;
+        font-family: Arial, sans-serif;
+      }
+      .calculator {
+        background: #1e293b;
+        padding: 20px;
+        border-radius: 15px;
+        width: 300px;
+      }
+      #display {
+        width: 100%;
+        height: 60px;
+        margin-bottom: 15px;
+        font-size: 28px;
+        text-align: right;
+        padding-right: 10px;
+        border: none;
+        border-radius: 10px;
+        background: white;
+        box-sizing: border-box;
+      }
+      .buttons {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 10px;
+      }
+      button {
+        height: 60px;
+        font-size: 22px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        background: #334155;
+        color: white;
+      }
+      button:hover {
+        background: #475569;
+      }
+      .operator {
+        background: #2563eb;
+      }
+      .operator:hover {
+        background: #1d4ed8;
+      }
+      .equal {
+        background: #16a34a;
+      }
+      .equal:hover {
+        background: #15803d;
+      }
+      .clear {
+        background: crimson;
+      }
+      .clear:hover {
+        background: darkred;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="calculator">
+      <input type="text" id="display" readonly />
+      <div class="buttons">
+        <button>7</button>
+        <button>8</button>
+        <button>9</button>
+        <button class="operator">/</button>
+
+        <button>4</button>
+        <button>5</button>
+        <button>6</button>
+        <button class="operator">*</button>
+
+        <button>1</button>
+        <button>2</button>
+        <button>3</button>
+        <button class="operator">-</button>
+
+        <button>0</button>
+        <button>.</button>
+        <button class="equal">=</button>
+        <button class="operator">+</button>
+        <button class="clear">C</button>
+      </div>
+    </div>
+    <script>
+      //SELECT DISPLAY
+      const display = document.getElementById("display");
+      //select all buttons
+      const buttons = document.querySelectorAll("button");
+      //loop through buttons
+      buttons.forEach(function (button) {
+        //add click event to every button
+        button.addEventListener("click", function () {
+          //get button text
+          const value = button.innerText;
+          //if equals button
+          if (value === "=") {
+            display.value = eval(display.value);
+          }
+          //if clear button
+          else if (value === "C") {
+            display.value = "";
+          }
+          //otherwise add value to display
+          else {
+            display.value += value;
+          }
+        });
+      });
+    </script>
+  </body>
+</html>
